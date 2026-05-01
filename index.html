@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mute Assist Translator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <h1>Mute Assist Translator</h1>
+      <p class="intro">
+        A simple translator for users with mute disabilities. Type your message, choose a language, and the system shows the translated output immediately.
+      </p>
+    </header>
+
+    <section class="translator-panel" aria-labelledby="translator-title">
+      <h2 id="translator-title">Translator</h2>
+      <div class="form-row">
+        <label for="source-text">Your message</label>
+        <textarea id="source-text" rows="4" placeholder="Type a message here..."></textarea>
+      </div>
+
+      <div class="form-row small-row">
+        <label for="language-select">Translate to</label>
+        <select id="language-select" aria-label="Select translation language">
+          <option value="en">English</option>
+          <option value="tl">Filipino</option>
+          <option value="es">Spanish</option>
+          <option value="asl">Sign Language</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="translate-button">Translate</button>
+        <button id="speak-button" type="button">Read aloud</button>
+      </div>
+
+      <div class="output-card" aria-live="polite">
+        <h3>Translated message</h3>
+        <div id="output-text" class="output-text">Your translated text will appear here.</div>
+      </div>
+
+      <div class="output-card" aria-live="polite">
+        <h3>Sign Language message</h3>
+        <div id="sign-output-visual" class="sign-output-visual">
+          Switch to Sign Language to see the sign output.
+        </div>
+        <div id="api-status" class="api-status" style="display:none; margin-top:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="video-modal" class="video-modal" aria-hidden="true">
+    <div class="video-modal__backdrop"></div>
+    <div class="video-modal__content" role="dialog" aria-modal="true">
+      <button id="close-modal" class="video-modal__close" aria-label="Close video">×</button>
+      <h4 id="video-modal-title">Sign video</h4>
+      <div class="video-modal__player">
+        <iframe id="video-modal-iframe" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="video-modal__note">If inline playback is unavailable, open the search results below.</p>
+      <a id="video-modal-link" class="video-modal__link" href="#" target="_blank" rel="noopener">Open in new window</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
